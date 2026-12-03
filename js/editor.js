@@ -123,6 +123,11 @@
     return;
   }
 
+  const editorStyles = document.createElement("link");
+  editorStyles.rel = "stylesheet";
+  editorStyles.href = "css/editor.css?v=20261126";
+  document.head.appendChild(editorStyles);
+
   const LIST_SPECS = [
     { list: ".pub-list", item: ":scope > li, :scope > .pub", prepend: true },
     { list: ".news-list", item: ":scope > li", prepend: true },
@@ -149,13 +154,25 @@
     root.querySelectorAll(".edit-item-actions, .edit-list-add, .edit-link-add").forEach((el) => el.remove());
   };
 
+  const resetPublicationFilters = (root) => {
+    root.querySelectorAll("#journal-articles .pub[hidden]").forEach((article) => {
+      article.removeAttribute("hidden");
+    });
+    root.querySelectorAll(".publication-tools").forEach((tools) => {
+      tools.hidden = true;
+      tools.querySelector(".publication-years")?.replaceChildren();
+      const count = tools.querySelector(".publication-count");
+      const clear = tools.querySelector(".publication-clear");
+      if (count) count.textContent = "";
+      if (clear) clear.hidden = true;
+    });
+  };
+
   const syncNewsEditsToHome = () => {
     if (document.body.getAttribute("data-page") !== "news") return;
-    const list = main.querySelector(".news-list");
-    if (!list) return;
-    const clone = list.cloneNode(true);
+    const clone = main.cloneNode(true);
     stripEditUi(clone);
-    const items = [...clone.querySelectorAll(":scope > li")].map((li) => {
+    const items = [...clone.querySelectorAll(".news-list > li")].map((li) => {
       li.classList.add("reveal", "is-visible");
       li.removeAttribute("draggable");
       li.style.position = "";
@@ -166,6 +183,7 @@
 
   const snapshot = () => {
     stripEditUi(main);
+    resetPublicationFilters(main);
     const data = JSON.stringify({
       main: main.innerHTML,
       logo: logoEl()?.innerHTML || "",
@@ -176,23 +194,15 @@
   };
 
   const applySnapshot = (raw) => {
-    let data;
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      main.innerHTML = raw;
-      return;
-    }
-    if (typeof data === "string") {
-      main.innerHTML = data;
-      return;
-    }
-    if (data.main) main.innerHTML = data.main;
+    const data = parsePageSnapshot(raw);
+    if (!data) return;
+    if (typeof data.main === "string") main.innerHTML = data.main;
     const logo = logoEl();
     const footer = footerEl();
     if (logo && typeof data.logo === "string") logo.innerHTML = data.logo;
     if (footer && typeof data.footer === "string") footer.innerHTML = data.footer;
     stripEditUi(main);
+    resetPublicationFilters(main);
     const year = document.getElementById("year");
     if (year && !year.textContent.trim()) {
       year.textContent = String(new Date().getFullYear());
@@ -658,6 +668,7 @@
   };
 
   const enableEditing = () => {
+    resetPublicationFilters(main);
     [main, logoEl(), footerEl()].filter(Boolean).forEach((el) => {
       el.contentEditable = "true";
       el.classList.add("is-site-editing");
@@ -739,6 +750,7 @@
     savePage(true);
     stripEditUi(document);
     const clone = document.documentElement.cloneNode(true);
+    resetPublicationFilters(clone);
     clone
       .querySelectorAll(".edit-toolbar, .edit-toast, .edit-link-dialog, .edit-item-actions, .edit-list-add, .edit-link-add")
       .forEach((el) => el.remove());

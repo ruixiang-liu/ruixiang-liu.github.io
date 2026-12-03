@@ -25,12 +25,18 @@ files on disk, so saved editor drafts cannot hide newer changes.
 
 ## Content maintenance
 
-- Content and the downloadable PDF were updated from the November 2026 CV.
+- Content and the downloadable PDF were updated from the December 2026 CV.
 - Keep published articles separate from work in progress in `publications.html`.
 - Keep the first five items in the home page news list aligned with `news.html`.
   JavaScript also refreshes that list from the news page.
 - Replace `assets/Ruixiang_CV.pdf` when updating the CV and update the footer date.
 - Shared appearance lives in `css/styles.css`; `js/main.js` handles navigation.
+- The academic layout uses Source Serif 4 headings, Inter body text, a white
+  background, and blue accents. Research figures link to the full-size images,
+  with source and license details where applicable.
+- `js/publications.js` builds journal-year filters from the publication list;
+  without JavaScript all articles remain visible. Keep existing article IDs for links.
+- Local editor styles live in `css/editor.css` and load only with `?edit=1`.
 - Review locally before committing or pushing to GitHub Pages.
 
 ## Historical visitor map

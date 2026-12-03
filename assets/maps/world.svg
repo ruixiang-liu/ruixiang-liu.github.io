@@ -2,7 +2,7 @@
   <title id="title">World land outline</title>
   <desc id="description">Natural Earth public-domain land geometry at 1:110 million scale, shown in an equirectangular projection. Longitude spans minus 180 to 180 degrees; latitude spans 90 to minus 90 degrees.</desc>
   <!-- Made with Natural Earth. See README.md for source, license and projection. -->
-  <g fill="#dce5e3" stroke="#faf9f6" stroke-width="0.65" stroke-linejoin="round" fill-rule="evenodd">
+  <g fill="#d9e7f5" stroke="#ffffff" stroke-width="0.65" stroke-linejoin="round" fill-rule="evenodd">
     <path d="M321.14,453.44L320.36,454.80L319.57,456.00L313.99,455.64L308.03,455.79L304.69,454.90L304.69,454.80L303.23,454.02L309.23,454.12L314.98,454.38L316.96,453.28L318.37,452.34L321.14,453.44Z"/>
     <path d="M55.44,451.99L50.33,452.36L46.83,451.42L45.26,450.48L45.16,450.32L43.43,449.59L43.43,449.59L45.05,448.60L50.01,449.01L52.68,449.85L54.71,450.79L55.44,451.99Z"/>
     <path d="M359.59,448.13L362.88,449.27L364.03,450.89L364.34,452.04L364.44,453.40L360.32,454.24L355.98,454.92L350.97,455.55L345.38,456.07L339.06,455.91L335.56,455.02L336.03,453.93L341.72,453.19L344.02,452.31L345.69,451.16L346.90,450.16L348.51,449.22L350.24,448.13L350.24,448.13L351.60,448.13L355.57,447.55L359.59,448.13Z"/>

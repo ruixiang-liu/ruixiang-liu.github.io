@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261111" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://ruixiang-liu.github.io/research.html">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research · Ruixiang Liu">
   <meta property="og:description" content="Research interests of Ruixiang Liu — Autonomous GIS, GeoAI, high-performance geocomputing, and human mobility.">
@@ -42,115 +42,135 @@
   <main id="main-content">
     <header class="page-hero">
       <div class="page-hero-copy">
+        <p class="eyebrow">Research agenda</p>
         <h1>Research</h1>
         <p class="page-lede">
           My research connects geospatial data discovery, scalable computing, and mobility analysis,
           with a focus on knowledge graph-driven agents for Autonomous GIS.
         </p>
+        <nav class="section-nav" aria-label="Research themes">
+          <a href="#autonomous-gis">Autonomous GIS</a>
+          <a href="#giscience">GIScience</a>
+          <a href="#geocomputing">Geocomputing</a>
+          <a href="#human-mobility">Human mobility</a>
+          <a href="#knowledge-graphs">Knowledge graphs</a>
+          <a href="#geoai-standards">GeoAI standards</a>
+        </nav>
       </div>
     </header>
 
     <section class="section section-flush">
       <div class="theme-list">
-        <article class="theme-item reveal" id="autonomous-gis">
-          <figure>
-            <img loading="lazy" decoding="async" src="assets/pics/Research-1.png" alt="Autonomous GIS and spatial reasoning" width="360" height="220" />
-          </figure>
+        <article class="theme-item" id="autonomous-gis">
           <div class="theme-copy">
-            <span class="theme-index">01 / AUTONOMOUS GIS</span>
-            <h3>Autonomous GIS &amp; Spatial Reasoning</h3>
-            <p>
-              I study how large language models and multi-agent systems can support geospatial
+            <h2>Autonomous GIS &amp; Spatial Reasoning</h2>
+            <p>I study how large language models and multi-agent systems can support geospatial
               data discovery and retrieval. Current work includes GeoAutoRetriever and a systematic
-              review of spatial reasoning in large language models, both in preparation.
-            </p>
-            <p class="page-more"><a href="publications.html#intelligent-data-discovery">Intelligent geospatial data discovery · IJGIS, 2026 →</a></p>
-            <p class="page-more"><a href="publications.html#manuscripts-in-progress">Work in progress →</a></p>
+              review of spatial reasoning in large language models, both in preparation.</p>
+            <p class="page-more"><a href="publications.html#intelligent-data-discovery">Intelligent geospatial data discovery · IJGIS, 2026</a></p>
+            <p class="page-more"><a href="publications.html#manuscripts-in-progress">Work in progress</a></p>
           </div>
+          <figure>
+            <a class="figure-preview" href="assets/pics/IGDD.jpg" aria-label="Open the full-size geospatial data discovery framework">
+              <img loading="lazy" decoding="async" src="assets/pics/IGDD.jpg" alt="Pipeline linking intent parsing, graph retrieval and answer synthesis agents to a geospatial knowledge graph" width="1500" height="1136">
+              <span class="figure-original">Full-size figure</span>
+            </a>
+            <figcaption>Framework for intelligent geospatial data discovery. <em>IJGIS</em>, 2026.</figcaption>
+          </figure>
         </article>
 
-        <article class="theme-item reveal" id="giscience">
-          <figure>
-            <img loading="lazy" decoding="async" src="assets/pics/Research-2.png" alt="GIScience and big data analytics" width="360" height="220" />
-          </figure>
+        <article class="theme-item" id="giscience">
           <div class="theme-copy">
-            <span class="theme-index">02 / GISCIENCE</span>
-            <h3>GIScience &amp; Big Data Analytics</h3>
-            <p>
-              My work on the Open Geospatial Engine (OGE) examines analysis-ready spatial data
+            <h2>GIScience &amp; Big Data Analytics</h2>
+            <p>My work on the Open Geospatial Engine (OGE) examines analysis-ready spatial data
               infrastructure and geospatial services. Related studies address spatiotemporal data
-              governance for intelligent connected vehicles.
-            </p>
-            <p class="page-more"><a href="publications.html#oge">Analysis-readiness through OGE · IJRS, 2026 →</a></p>
+              governance for intelligent connected vehicles.</p>
+            <p class="page-more"><a href="publications.html#oge">Analysis-readiness through OGE · IJRS, 2026</a></p>
           </div>
+          <figure>
+            <a class="figure-preview" href="assets/pics/OGE-workbench.png" aria-label="Open the full-size OGE workbench image">
+              <img loading="lazy" decoding="async" src="assets/pics/OGE-workbench.png" alt="OGE workbench interface for exploring links between geospatial datasets" width="3278" height="1868">
+              <span class="figure-original">Full-size figure</span>
+            </a>
+            <figcaption>OGE-KG Workbench interface. © 2024 He &amp; Liu, <a href="https://doi.org/10.3390/ijgi13050143">Fig. 2</a>.
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+          </figure>
         </article>
 
-        <article class="theme-item reveal" id="geocomputing">
-          <figure>
-            <img loading="lazy" decoding="async" src="assets/pics/Research-3.png" alt="High-performance geo-computing and data cubes" width="360" height="220" />
-          </figure>
+        <article class="theme-item" id="geocomputing">
           <div class="theme-copy">
-            <span class="theme-index">03 / GEO-COMPUTING</span>
-            <h3>High-performance Geo-computing &amp; Data Cubes</h3>
-            <p>
-              I work on real-time ingestion and processing in geospatial data cubes for digital
+            <h2>High-performance Geocomputing &amp; Data Cubes</h2>
+            <p>I work on real-time ingestion and processing in geospatial data cubes for digital
               twins of Earth. RTGDC and my work on a cube-enabled cloud geoprocessing engine connect
-              geospatial data management with high-performance computing.
-            </p>
-            <p class="page-more"><a href="publications.html#rtgdc">RTGDC · International Journal of Digital Earth, 2024 →</a></p>
+              geospatial data management with high-performance computing.</p>
+            <p class="page-more"><a href="publications.html#rtgdc">RTGDC · International Journal of Digital Earth, 2024</a></p>
           </div>
+          <figure>
+            <a class="figure-preview" href="assets/pics/RTGDC.jpg" aria-label="Open the full-size RTGDC framework">
+              <img loading="lazy" decoding="async" src="assets/pics/RTGDC.jpg" alt="Observation streams feed a geospatial data cube with spatial, observation, sensor and temporal dimensions" width="1500" height="729">
+              <span class="figure-original">Full-size figure</span>
+            </a>
+            <figcaption>RTGDC for real-time geospatial data ingestion and processing. <em>International Journal of Digital Earth</em>, 2024.</figcaption>
+          </figure>
         </article>
 
-        <article class="theme-item reveal" id="human-mobility">
-          <figure>
-            <img loading="lazy" decoding="async" src="assets/pics/Research-4.png" alt="Human mobility" width="360" height="220" />
-          </figure>
+        <article class="theme-item" id="human-mobility">
           <div class="theme-copy">
-            <span class="theme-index">04 / MOBILITY</span>
-            <h3>Human Mobility</h3>
-            <p>
-              I use mobility data to study responses to heat and the connections between cities.
-              Recent collaborations examine heat thresholds and neighborhood inequality, and use
-              mobility traces to identify gaps in intercity services. A first-author study of
-              mobility responses to U.S. heatwaves is under major revision.
-            </p>
-            <p class="page-more"><a href="publications.html#heat-mobility">Heat and neighborhood inequality · Big Earth Data, 2026 →</a></p>
-            <p class="page-more"><a href="publications.html#directional-demand">Directional latent demand · Computational Urban Science, 2026 →</a></p>
+            <h2>Human Mobility</h2>
+            <p>I use mobility data to study responses to heat and the connections between cities.
+              My first-author study maps adjustments in mobility during heatwaves across U.S. census
+              tracts. Related collaborations study heat thresholds, neighborhood inequality, and
+              gaps in intercity services.</p>
+            <p class="page-more"><a href="publications.html#heatwave-responses">U.S. mobility responses to heatwaves · Computers, Environment and Urban Systems, 2027</a></p>
+            <p class="page-more"><a href="publications.html#heat-mobility">Heat and neighborhood inequality · Big Earth Data, 2026</a></p>
+            <p class="page-more"><a href="publications.html#directional-demand">Directional latent demand · Computational Urban Science, 2026</a></p>
           </div>
+          <figure>
+            <a class="figure-preview" href="assets/pics/CEUS-102565-fig3-heatwave-mobility.jpg" aria-label="Open the full-size heatwave mobility maps">
+              <img loading="lazy" decoding="async" src="assets/pics/CEUS-102565-fig3-heatwave-mobility.jpg" alt="Maps and histograms compare weekday and weekend Heatwave Mobility Adjustment Index values across census tracts in the contiguous United States" width="3549" height="1725">
+              <span class="figure-original">Full-size figure</span>
+            </a>
+            <figcaption>Weekday and weekend heatwave mobility adjustment across the contiguous U.S.
+              Liu et al., <a href="publications.html#heatwave-responses"><em>Computers, Environment and Urban Systems</em>, 132 (2027), 102565, Fig. 3</a>.</figcaption>
+          </figure>
         </article>
 
-        <article class="theme-item reveal" id="knowledge-graphs">
-          <figure>
-            <img loading="lazy" decoding="async" src="assets/pics/Research-5.png" alt="Geospatial knowledge graphs" width="360" height="220" />
-          </figure>
+        <article class="theme-item" id="knowledge-graphs">
           <div class="theme-copy">
-            <span class="theme-index">05 / KNOWLEDGE GRAPHS</span>
-            <h3>Geospatial Knowledge Graphs</h3>
-            <p>
-              Knowledge graphs connect geospatial data sources and support intelligent discovery.
+            <h2>Geospatial Knowledge Graphs</h2>
+            <p>Knowledge graphs connect geospatial data sources and support intelligent discovery.
               This thread runs from identifying links in the Web of data to a knowledge graph-driven
-              multi-agent framework for geospatial data discovery.
-            </p>
-            <p class="page-more"><a href="publications.html#linked-geospatial-data">Linking geospatial data sources · ISPRS IJGI, 2024 →</a></p>
+              multi-agent framework for geospatial data discovery.</p>
+            <p class="page-more"><a href="publications.html#linked-geospatial-data">Linking geospatial data sources · ISPRS IJGI, 2024</a></p>
           </div>
+          <figure>
+            <a class="figure-preview" href="assets/pics/OGE-KG-framework.png" aria-label="Open the full-size OGE-KG framework">
+              <img loading="lazy" decoding="async" src="assets/pics/OGE-KG-framework.png" alt="Framework for linking geospatial data sources with the Open Geospatial Engine knowledge graph" width="3300" height="1658">
+              <span class="figure-original">Full-size figure</span>
+            </a>
+            <figcaption>Geospatial extension to OGE-KG. © 2024 He &amp; Liu, <a href="https://doi.org/10.3390/ijgi13050143">Fig. 1</a>.
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+          </figure>
         </article>
 
-        <article class="theme-item reveal" id="geoai-standards">
-          <figure>
-            <img loading="lazy" decoding="async" src="assets/pics/Research-6.png" alt="GeoAI standards" width="360" height="220" />
-          </figure>
+        <article class="theme-item" id="geoai-standards">
           <div class="theme-copy">
-            <span class="theme-index">06 / GEOAI STANDARDS</span>
-            <h3>GeoAI Standards</h3>
-            <p>
-              I contribute to standards for GeoAI training data and geospatial data preservation.
+            <h2>GeoAI Standards</h2>
+            <p>I contribute to standards for GeoAI training data and geospatial data preservation.
               I am an editor and submitter of the OGC TrainingDML-AI JSON and XML encoding standards,
               and a submitter of its conceptual model. Related research addresses GeoAI training data
-              and interoperable geospatial agentic services.
-            </p>
-            <p class="page-more"><a href="publications.html#standards">Standards contributions →</a></p>
-            <p class="page-more"><a href="publications.html#geospatial-agentic-services">Geospatial Agentic Services · Annals of GIS, 2026 →</a></p>
+              and interoperable geospatial agentic services.</p>
+            <p class="page-more"><a href="publications.html#standards">Standards contributions</a></p>
+            <p class="page-more"><a href="publications.html#geospatial-agentic-services">Geospatial Agentic Services · Annals of GIS, 2026</a></p>
           </div>
+          <figure>
+            <a class="figure-preview" href="assets/pics/TrainingDML-AI-modules.jpg" aria-label="Open the full-size TrainingDML-AI modules diagram">
+              <img loading="lazy" decoding="async" src="assets/pics/TrainingDML-AI-modules.jpg" alt="Overview of the modules in the OGC TrainingDML-AI conceptual model" width="3556" height="2738">
+              <span class="figure-original">Full-size figure</span>
+            </a>
+            <figcaption>TrainingDML-AI modules. <a href="https://docs.ogc.org/is/23-008r5/23-008r5.html">OGC 23-008r5, Fig. 2</a>.
+              © 2026 Open Geospatial Consortium. <a href="https://www.ogc.org/about/policies/document-license-agreement/">OGC Document License</a>.</figcaption>
+          </figure>
         </article>
       </div>
     </section>
@@ -158,11 +178,11 @@
 
   <footer class="site-footer">
     <p>© <span id="year">2026</span> Ruixiang Liu · Penn State</p>
-    <div class="footer-links"><a href="assets/Ruixiang_CV.pdf">CV · November 2026</a><a href="mailto:ruixiangliu@psu.edu">Email ↗</a></div>
+    <div class="footer-links"><a href="assets/Ruixiang_CV.pdf?v=202612">CV · December 2026</a><a href="mailto:ruixiangliu@psu.edu">Email</a></div>
   </footer>
 
-  <script src="js/site-config.js?v=20261111"></script>
-  <script src="js/main.js?v=20261111"></script>
-  <script src="js/editor.js?v=20261111"></script>
+  <script src="js/site-config.js?v=20261126"></script>
+  <script src="js/main.js?v=20261126-a11y"></script>
+  <script src="js/editor.js?v=20261126-filters"></script>
 </body>
 </html>

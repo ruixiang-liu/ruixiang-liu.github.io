@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261111">
+  <link rel="stylesheet" href="css/styles.css?v=20261203">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://ruixiang-liu.github.io/publications.html">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Publications · Ruixiang Liu">
   <meta property="og:description" content="Publications, presentations, and standards by Ruixiang Liu.">
@@ -41,9 +41,10 @@
   <main id="main-content">
     <header class="page-hero">
       <div class="page-hero-copy">
+        <p class="eyebrow">Scholarly work</p>
         <h1>Publications</h1>
         <p class="page-lede">
-          Published research, work in progress, presentations, and contributions to geospatial standards.
+          Published articles, work in progress, presentations, and contributions to geospatial standards.
         </p>
         <p class="profile-links">
           <a href="https://scholar.google.com/citations?user=6Z0lrPoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
@@ -59,19 +60,36 @@
       </div>
     </header>
 
-    <section class="section section-flush">
+    <section class="section section-flush selected-publications" aria-labelledby="selected-publications-heading">
       <div class="section-head reveal is-visible">
-        <h2>Selected publications</h2>
+        <h2 id="selected-publications-heading">Selected publications</h2>
       </div>
-      <div class="featured-pubs">
-        <article class="featured-pub reveal is-visible">
+      <div class="featured-pubs featured-pubs-compact">
+        <article class="featured-pub">
           <figure>
-            <img loading="lazy" decoding="async" src="assets/pics/IGDD.jpg" alt="Knowledge graph-driven multi-agent framework for geospatial data discovery" width="360" height="180">
+            <a href="#heatwave-responses" aria-label="View the full citation for human mobility responses to heatwaves">
+              <img src="assets/pics/CEUS-102565-fig3-heatwave-mobility.jpg" alt="U.S. maps comparing weekday and weekend heatwave mobility adjustments" width="3549" height="1725" loading="lazy" decoding="async">
+            </a>
           </figure>
           <div class="featured-body">
-            <span class="media-kicker">INT. J. Geographical Information Science · 2026</span>
-            <h3>Towards intelligent geospatial data discovery: a knowledge graph-driven multi-agent framework powered by large language models</h3>
-            <p>Liu, R., Li, Z., &amp; Khosravi Kazazi, A. (2026).</p>
+            <span class="media-kicker">Computers, Environment and Urban Systems · 2027</span>
+            <h3><a href="#heatwave-responses">Exploring human mobility responses to heatwaves in the United States using mobile location data</a></h3>
+            <p class="featured-authors">Liu, R., Lim, S., Lessani, M. N., &amp; Li, Z. (2027).</p>
+            <div class="pub-links">
+              <a href="https://doi.org/10.1016/j.compenvurbsys.2026.102565" target="_blank" rel="noopener">DOI</a>
+            </div>
+          </div>
+        </article>
+        <article class="featured-pub reveal is-visible">
+          <figure>
+            <a href="#intelligent-data-discovery" aria-label="View the full citation for intelligent geospatial data discovery">
+            <img loading="lazy" decoding="async" src="assets/pics/IGDD.jpg" alt="Knowledge graph-driven multi-agent framework for geospatial data discovery" width="360" height="180">
+            </a>
+          </figure>
+          <div class="featured-body">
+            <span class="media-kicker">IJGIS · 2026</span>
+            <h3><a href="#intelligent-data-discovery">Towards intelligent geospatial data discovery: a knowledge graph-driven multi-agent framework powered by large language models</a></h3>
+            <p class="featured-authors">Liu, R., Li, Z., &amp; Khosravi Kazazi, A. (2026).</p>
             <div class="pub-links">
               <a href="https://doi.org/10.1080/13658816.2026.2724505" target="_blank" rel="noopener">DOI</a>
             </div>
@@ -79,12 +97,14 @@
         </article>
         <article class="featured-pub reveal is-visible">
           <figure>
+            <a href="#rtgdc" aria-label="View the full citation for RTGDC">
             <img loading="lazy" decoding="async" src="assets/pics/RTGDC.jpg" alt="Real-time ingestion and processing workflow for a geospatial data cube" width="360" height="180">
+            </a>
           </figure>
           <div class="featured-body">
-            <span class="media-kicker">Int. J. Digital Earth · 2024</span>
-            <h3>RTGDC: a real-time ingestion and processing approach in geospatial data cube for digital twin of Earth</h3>
-            <p>Liu, R., Yue, P., Shangguan, B., Gong, J., Xiang, L., &amp; Lu, B. (2024).</p>
+            <span class="media-kicker">International Journal of Digital Earth · 2024</span>
+            <h3><a href="#rtgdc">RTGDC: a real-time ingestion and processing approach in geospatial data cube for digital twin of Earth</a></h3>
+            <p class="featured-authors">Liu, R., Yue, P., Shangguan, B., Gong, J., Xiang, L., &amp; Lu, B. (2024).</p>
             <div class="pub-links">
               <a href="https://doi.org/10.1080/17538947.2024.2365386" target="_blank" rel="noopener">DOI</a>
             </div>
@@ -99,13 +119,30 @@
         <h2 id="journal-articles-heading">Journal articles</h2>
         <p>* denotes corresponding author.</p>
       </div>
-      <ol class="pub-list">
+      <div class="publication-tools" hidden>
+        <div class="publication-years" role="group" aria-label="Filter journal articles by year"></div>
+        <div class="publication-filter-status">
+          <p class="publication-count" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button class="publication-clear" type="button" hidden>Clear filter</button>
+        </div>
+      </div>
+      <ol class="pub-list" id="journal-article-list">
+        <li class="pub" id="heatwave-responses">
+          <span class="pub-year">2027</span>
+          <div class="pub-body">
+            <h3>Exploring human mobility responses to heatwaves in the United States using mobile location data</h3>
+            <p class="pub-authors"><strong>Liu, R.</strong>, Lim, S., Lessani, M. N., &amp; Li, Z.*</p>
+            <p class="pub-venue">Computers, Environment and Urban Systems, 132, 102565</p>
+            <div class="pub-links"><a href="https://doi.org/10.1016/j.compenvurbsys.2026.102565" target="_blank" rel="noopener">DOI</a></div>
+          </div>
+        </li>
         <li class="pub reveal is-visible" id="geospatial-agentic-services">
           <span class="pub-year">2026</span>
           <div class="pub-body">
             <h3>Geospatial Agentic Services: a framework for interoperable geospatial intelligence</h3>
             <p class="pub-authors">Li, Z.*, Khosravi Kazazi, A., <strong>Liu, R.</strong>, Akinboyewa, T., Ning, H., Huang, X., … &amp; Simonis, I.</p>
             <p class="pub-venue">Annals of GIS, 1–21</p>
+            <div class="pub-links"><a href="https://doi.org/10.1080/19475683.2026.2738374" target="_blank" rel="noopener">DOI</a></div>
           </div>
         </li>
         <li class="pub reveal is-visible" id="heat-mobility">
@@ -114,6 +151,7 @@
             <h3>Nonlinear mobility responses to heat in the United States: benchmark thresholds and neighborhood inequality</h3>
             <p class="pub-authors">Lim, S., <strong>Liu, R.</strong>, &amp; Li, Z.*</p>
             <p class="pub-venue">Big Earth Data, 1–25</p>
+            <div class="pub-links"><a href="https://doi.org/10.1080/20964471.2026.2726062" target="_blank" rel="noopener">DOI</a></div>
           </div>
         </li>
         <li class="pub reveal is-visible" id="intelligent-data-discovery">
@@ -206,15 +244,6 @@
         <p>Ongoing manuscripts; not included in the published articles above.</p>
       </div>
       <ol class="pub-list">
-        <li class="pub reveal is-visible" id="heatwave-responses">
-          <span class="pub-year">2026</span>
-          <div class="pub-body">
-            <h3>Exploring human mobility responses to heatwaves in the United States using mobile location data</h3>
-            <p class="pub-authors"><strong>Liu, R.</strong>, Li, Z.*, Lim, S., &amp; Lessani, M. Naser.</p>
-            <p class="pub-venue">Computers, Environment and Urban Systems</p>
-            <p class="pub-status">Under major revision</p>
-          </div>
-        </li>
         <li class="pub reveal is-visible" id="geoautoretriever">
           <span class="pub-year">2026</span>
           <div class="pub-body">
@@ -353,10 +382,11 @@
 
   <footer class="site-footer">
     <p>© <span id="year">2026</span> Ruixiang Liu · Penn State</p>
-    <div class="footer-links"><a href="assets/Ruixiang_CV.pdf">CV · November 2026</a><a href="mailto:ruixiangliu@psu.edu">Email ↗</a></div>
+    <div class="footer-links"><a href="assets/Ruixiang_CV.pdf?v=202612">CV · December 2026</a><a href="mailto:ruixiangliu@psu.edu">Email</a></div>
   </footer>
 
-  <script src="js/site-config.js?v=20261111"></script>
-  <script src="js/main.js?v=20261111"></script>
-  <script src="js/editor.js?v=20261111"></script>
+  <script src="js/site-config.js?v=20261126"></script>
+  <script src="js/main.js?v=20261126-a11y"></script>
+  <script src="js/publications.js?v=20261126-filters"></script>
+  <script src="js/editor.js?v=20261126-filters"></script>
 </body></html>

@@ -16,6 +16,7 @@
   onScroll();
 
   if (toggle && nav) {
+    const mobileMenu = window.matchMedia("(max-width: 760px)");
     const closeMenu = (restoreFocus = false) => {
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Open menu");
@@ -28,6 +29,9 @@
       toggle.setAttribute("aria-expanded", String(!open));
       toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
       nav.classList.toggle("is-open", !open);
+      // The navigation precedes the toggle in the DOM. Move keyboard focus
+      // into the opened menu so the next Tab does not skip its links.
+      if (!open && mobileMenu.matches) navLinks[0]?.focus();
     });
 
     navLinks.forEach((link) => {
@@ -40,11 +44,16 @@
       if (event.key === "Escape" && nav.classList.contains("is-open")) closeMenu(true);
     });
     document.addEventListener("click", (event) => {
-      if (!header.contains(event.target)) closeMenu();
+      if (header && !header.contains(event.target)) closeMenu();
     });
-    window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
-      if (event.matches) closeMenu();
+    header?.addEventListener("focusout", (event) => {
+      if (!header.contains(event.relatedTarget)) closeMenu();
     });
+    mobileMenu.addEventListener("change", (event) => {
+      closeMenu(event.matches && nav.contains(document.activeElement));
+    });
+    // CSS keeps navigation available until its controls have been initialized.
+    document.documentElement.classList.add("nav-ready");
   }
 
   const revealTargets = document.querySelectorAll(
@@ -74,6 +83,10 @@
 
     const map = mount.querySelector(".visitor-history-map");
     const fallback = mount.querySelector(".visitor-map-fallback");
+    if (!map) {
+      if (fallback) fallback.hidden = false;
+      return;
+    }
     const cfg = window.SITE_CONFIG || {};
     let id = String(cfg.mapMyVisitorsId || "").trim();
     const fromSnippet = id.match(/[?&]d=([^&"'>\s]+)/i);
@@ -108,7 +121,10 @@
         });
       };
 
+      let markerCount = 0;
+      const markers = document.createDocumentFragment();
       history.locations.forEach((location) => {
+        if (!location || typeof location !== "object") return;
         const { name, latitude, longitude, visits } = location;
         if (typeof name !== "string" || !Number.isFinite(latitude) ||
             !Number.isFinite(longitude) || Math.abs(latitude) > 90 ||
@@ -133,20 +149,34 @@
         tooltip.textContent = label;
         tooltip.setAttribute("aria-hidden", "true");
         marker.appendChild(tooltip);
+        const showTooltip = () => marker.classList.remove("is-dismissed");
+        marker.addEventListener("pointerenter", showTooltip);
+        marker.addEventListener("focus", showTooltip);
         marker.addEventListener("click", () => {
           const open = marker.classList.contains("is-selected");
           clearSelection();
+          showTooltip();
           marker.classList.toggle("is-selected", !open);
           marker.setAttribute("aria-expanded", String(!open));
         });
-        map.appendChild(marker);
+        markers.appendChild(marker);
+        markerCount += 1;
       });
 
+      if (!markerCount) throw new Error("No recorded visitor locations available");
+      map.appendChild(markers);
+      if (fallback) fallback.hidden = true;
+
       map.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") clearSelection();
+        if (event.key !== "Escape") return;
+        clearSelection();
+        // Suppress hover/focus tooltips too, while leaving focus on the marker.
+        map.querySelectorAll(".visitor-marker").forEach((marker) => {
+          marker.classList.add("is-dismissed");
+        });
       });
       document.addEventListener("click", (event) => {
-        if (!event.target.closest(".visitor-marker")) clearSelection();
+        if (!(event.target instanceof Element) || !event.target.closest(".visitor-marker")) clearSelection();
       });
     } catch (error) {
       if (fallback) fallback.hidden = false;

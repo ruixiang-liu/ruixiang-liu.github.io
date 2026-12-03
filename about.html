@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261111" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://ruixiang-liu.github.io/about.html">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About · Ruixiang Liu">
   <meta property="og:description" content="About Ruixiang Liu — Ph.D. candidate in Geography at The Pennsylvania State University.">
@@ -43,8 +43,17 @@
   <main id="main-content">
     <header class="page-hero">
       <div class="page-hero-copy">
+        <p class="eyebrow">Academic profile</p>
         <h1>About</h1>
         <p class="page-lede">Geographer working at the intersection of autonomous GIS, spatial reasoning, and human mobility.</p>
+        <nav class="section-nav" aria-label="About sections">
+          <a href="#education">Education</a>
+          <a href="#experience">Experience</a>
+          <a href="#honors">Honors</a>
+          <a href="#service">Service</a>
+          <a href="#memberships">Affiliations</a>
+          <a href="#skills">Technical background</a>
+        </nav>
       </div>
     </header>
 
@@ -99,29 +108,44 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="education">
       <div class="section-head">
         <h2>Education</h2>
       </div>
-      <ul class="edu-list">
+      <ul class="edu-list education-list">
         <li>
-          <div>
-            <h3>Ph.D. in Geography</h3>
-            <p>The Pennsylvania State University, University Park, USA</p>
+          <div class="education-entry">
+            <div class="education-mark">
+              <img class="university-logo university-logo-penn-state" src="assets/universities/penn-state.svg" alt="" aria-hidden="true" width="116" height="38" loading="lazy" decoding="async">
+            </div>
+            <div class="education-copy">
+              <h3>Ph.D. in Geography</h3>
+              <p>The Pennsylvania State University, University Park, USA</p>
+            </div>
           </div>
           <span>2025 — Present</span>
         </li>
         <li>
-          <div>
-            <h3>M.Sc. in Cartography and Geographic Information System</h3>
-            <p>Wuhan University, Hubei, China</p>
+          <div class="education-entry">
+            <div class="education-mark">
+              <img class="university-logo university-logo-wuhan" src="assets/universities/wuhan-university.png" alt="" aria-hidden="true" width="60" height="60" loading="lazy" decoding="async">
+            </div>
+            <div class="education-copy">
+              <h3>M.Sc. in Cartography and Geographic Information System</h3>
+              <p>Wuhan University, Hubei, China</p>
+            </div>
           </div>
           <span>2022 — 2025</span>
         </li>
         <li>
-          <div>
-            <h3>B.Eng. in Remote Sensing Science and Technology</h3>
-            <p>Wuhan University, Hubei, China</p>
+          <div class="education-entry">
+            <div class="education-mark">
+              <img class="university-logo university-logo-wuhan" src="assets/universities/wuhan-university.png" alt="" aria-hidden="true" width="60" height="60" loading="lazy" decoding="async">
+            </div>
+            <div class="education-copy">
+              <h3>B.Eng. in Remote Sensing Science and Technology</h3>
+              <p>Wuhan University, Hubei, China</p>
+            </div>
           </div>
           <span>2018 — 2022</span>
         </li>
@@ -148,10 +172,10 @@
           <span>Fall 2026 — Spring 2027</span>
         </li>
       </ul>
-      <p class="page-more"><a href="teaching.html">Teaching &amp; mentorship →</a></p>
+      <p class="page-more"><a href="teaching.html">Teaching &amp; mentorship</a></p>
     </section>
 
-    <section class="section">
+    <section class="section" id="honors">
       <div class="section-head">
         <h2>Selected honors</h2>
       </div>
@@ -163,7 +187,7 @@
         <li><span>2022</span><p>Excellent Bachelor Dissertation Award (top 5%), Wuhan University</p></li>
         <li><span>2020</span><p>Finalist (top 0.17%), Mathematical Contest in Modeling (MCM), COMAP</p></li>
       </ul>
-      <p class="page-more"><a href="assets/Ruixiang_CV.pdf">Full CV for complete awards list →</a></p>
+      <p class="page-more"><a href="assets/Ruixiang_CV.pdf?v=202612">Full CV for complete awards list</a></p>
     </section>
 
     <section class="section" id="service">
@@ -182,14 +206,14 @@
         <article class="teaching-card">
           <h3>Peer review</h3>
           <p>
-            13 manuscript reviews for 11 journals in 2026, including
+            14 manuscript reviews for 11 journals in 2026, including
             <em>International Journal of Applied Earth Observation and Geoinformation</em>,
             <em>Cities</em>, <em>International Journal of Digital Earth</em>,
             <em>Geo-spatial Information Science</em>, and <em>Annals of GIS</em>.
           </p>
         </article>
       </div>
-      <p class="page-more"><a href="assets/Ruixiang_CV.pdf">Full service record in my CV →</a></p>
+      <p class="page-more"><a href="assets/Ruixiang_CV.pdf?v=202612">Full service record in my CV</a></p>
     </section>
 
     <section class="section" id="memberships">
@@ -197,7 +221,8 @@
         <h2>Memberships &amp; affiliations</h2>
       </div>
       <ul class="plain-list">
-        <li>Student Member, Keystone GIS (2026 — present)</li>
+        <li>Student Member, American Society for Photogrammetry and Remote Sensing (ASPRS) (2026 — present)</li>
+        <li>Student Member, Keystone GIS (2026)</li>
         <li>Student Affiliate, Center for Socially Responsible Artificial Intelligence (CSRAI), Penn State (2026 — present)</li>
         <li>Student Member, American Association of Geographers (AAG) (2025 — present)</li>
         <li>Student Member, International Society of Agromatics (ISAM) (2022 — present)</li>
@@ -232,11 +257,11 @@
 
   <footer class="site-footer">
     <p>© <span id="year">2026</span> Ruixiang Liu · Penn State</p>
-    <div class="footer-links"><a href="assets/Ruixiang_CV.pdf">CV · November 2026</a><a href="mailto:ruixiangliu@psu.edu">Email ↗</a></div>
+    <div class="footer-links"><a href="assets/Ruixiang_CV.pdf?v=202612">CV · December 2026</a><a href="mailto:ruixiangliu@psu.edu">Email</a></div>
   </footer>
 
-  <script src="js/site-config.js?v=20261111"></script>
-  <script src="js/main.js?v=20261111"></script>
-  <script src="js/editor.js?v=20261111"></script>
+  <script src="js/site-config.js?v=20261126"></script>
+  <script src="js/main.js?v=20261126-a11y"></script>
+  <script src="js/editor.js?v=20261126-filters"></script>
 </body>
 </html>
