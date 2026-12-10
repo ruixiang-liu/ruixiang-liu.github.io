@@ -30,6 +30,7 @@ from urllib.request import Request, urlopen
 
 
 SOURCE_URL = "https://mapmyvisitors.com/web/1c852"
+SITE_URL = "https://ruixiang-liu.github.io"
 TRACKING_START = date(2026, 9, 10)
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "assets/data/visitor-history.json"
 MAX_RESPONSE_BYTES = 5_000_000
@@ -44,13 +45,17 @@ class ReportParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.scripts: list[str] = []
         self.canonical_urls: list[str] = []
+        self.titles: list[str] = []
         self.map_totals: list[int] = []
         self._script: list[str] | None = None
+        self._title: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
         if tag == "script" and "src" not in values:
             self._script = []
+        if tag == "title":
+            self._title = []
         if tag == "link" and "canonical" in (values.get("rel") or "").split():
             self.canonical_urls.append(values.get("href") or "")
         if "non_unique_visitor_count-count" in (values.get("class") or "").split():
@@ -62,11 +67,16 @@ class ReportParser(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._script is not None:
             self._script.append(data)
+        if self._title is not None:
+            self._title.append(data)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "script" and self._script is not None:
             self.scripts.append("".join(self._script))
             self._script = None
+        if tag == "title" and self._title is not None:
+            self.titles.append("".join(self._title))
+            self._title = None
 
 
 def single_match(pattern: str, text: str, label: str) -> str:
@@ -116,7 +126,17 @@ def parse_report(html: str, fetched_at: datetime) -> dict:
     parser = ReportParser()
     parser.feed(html)
     parser.close()
-    if parser.canonical_urls != [SOURCE_URL]:
+    if parser.canonical_urls:
+        expected_report = parser.canonical_urls == [SOURCE_URL]
+    else:
+        # MapMyVisitors no longer includes a canonical link on some public reports.
+        # The fetch also checks the final HTTPS URL. Require the report's exact
+        # site title here so a generic page or another site's data cannot pass.
+        expected_title = f"visitor traffic for {SITE_URL}"
+        expected_report = len(parser.titles) == 1 and (
+            " ".join(parser.titles[0].split()).rstrip("/").casefold() == expected_title
+        )
+    if not expected_report:
         raise HistoryError("The source is not the expected public statistics page.")
 
     report_scripts = [script for script in parser.scripts if re.search(r"\bvar\s+addressPoints\s*=", script)]
