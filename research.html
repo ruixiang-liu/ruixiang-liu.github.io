@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261203" />
+  <link rel="stylesheet" href="css/styles.css?v=202612-r2" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://ruixiang-liu.github.io/research.html">
   <meta name="theme-color" content="#ffffff">
@@ -42,17 +42,18 @@
   <main id="main-content">
     <header class="page-hero">
       <div class="page-hero-copy">
-        <p class="eyebrow">Research agenda</p>
+        <p class="eyebrow">Geographic information science</p>
         <h1>Research</h1>
         <p class="page-lede">
-          My research connects geospatial data discovery, scalable computing, and mobility analysis,
-          with a focus on knowledge graph-driven agents for Autonomous GIS.
+          I study how geographic information systems select and process data across space and time.
+          In my research on extreme heat, I examine what national averages obscure about local
+          changes in mobility.
         </p>
         <nav class="section-nav" aria-label="Research themes">
           <a href="#autonomous-gis">Autonomous GIS</a>
-          <a href="#giscience">GIScience</a>
           <a href="#geocomputing">Geocomputing</a>
           <a href="#human-mobility">Human mobility</a>
+          <a href="#giscience">Spatial data infrastructure</a>
           <a href="#knowledge-graphs">Knowledge graphs</a>
           <a href="#geoai-standards">GeoAI standards</a>
         </nav>
@@ -64,11 +65,18 @@
         <article class="theme-item" id="autonomous-gis">
           <div class="theme-copy">
             <h2>Autonomous GIS &amp; Spatial Reasoning</h2>
-            <p>I study how large language models and multi-agent systems can support geospatial
-              data discovery and retrieval. Current work includes GeoAutoRetriever and a systematic
-              review of spatial reasoning in large language models, both in preparation.</p>
+            <p>Suppose a researcher needs daily temperature data for the contiguous United States
+              from 1990 to 2020. A global dataset might qualify. A local dataset with a better
+              keyword match might cover only one state.</p>
+            <p>In our IJGIS study, we linked metadata from six catalogs in a knowledge graph.
+              Three agents interpret the request, rank datasets against its constraints, and
+              explain the ranking with evidence from the catalog records. We tested the system
+              on 100 queries across 12 application domains.</p>
+            <p>I am extending this work from discovery to automated retrieval with
+              <a href="publications.html#geoautoretriever">GeoAutoRetriever</a> and reviewing how
+              <a href="publications.html#spatial-reasoning-review">large language models reason about space</a>.</p>
             <p class="page-more"><a href="publications.html#intelligent-data-discovery">Intelligent geospatial data discovery · IJGIS, 2026</a></p>
-            <p class="page-more"><a href="publications.html#manuscripts-in-progress">Work in progress</a></p>
+            <p class="page-more"><a href="publications.html#aag-2027">GeoAutoRetriever · AAG 2027, New York</a></p>
           </div>
           <figure>
             <a class="figure-preview" href="assets/pics/IGDD.jpg" aria-label="Open the full-size geospatial data discovery framework">
@@ -79,31 +87,17 @@
           </figure>
         </article>
 
-        <article class="theme-item" id="giscience">
-          <div class="theme-copy">
-            <h2>GIScience &amp; Big Data Analytics</h2>
-            <p>My work on the Open Geospatial Engine (OGE) examines analysis-ready spatial data
-              infrastructure and geospatial services. Related studies address spatiotemporal data
-              governance for intelligent connected vehicles.</p>
-            <p class="page-more"><a href="publications.html#oge">Analysis-readiness through OGE · IJRS, 2026</a></p>
-          </div>
-          <figure>
-            <a class="figure-preview" href="assets/pics/OGE-workbench.png" aria-label="Open the full-size OGE workbench image">
-              <img loading="lazy" decoding="async" src="assets/pics/OGE-workbench.png" alt="OGE workbench interface for exploring links between geospatial datasets" width="3278" height="1868">
-              <span class="figure-original">Full-size figure</span>
-            </a>
-            <figcaption>OGE-KG Workbench interface. © 2024 He &amp; Liu, <a href="https://doi.org/10.3390/ijgi13050143">Fig. 2</a>.
-              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
-          </figure>
-        </article>
-
         <article class="theme-item" id="geocomputing">
           <div class="theme-copy">
             <h2>High-performance Geocomputing &amp; Data Cubes</h2>
-            <p>I work on real-time ingestion and processing in geospatial data cubes for digital
-              twins of Earth. RTGDC and my work on a cube-enabled cloud geoprocessing engine connect
-              geospatial data management with high-performance computing.</p>
+            <p>As new observations arrive from weather stations, how quickly can a
+              digital twin incorporate those measurements and update a regional analysis?</p>
+            <p>We developed RTGDC, a geospatial data cube that uses distributed stream processing
+              to organize observations by location, time, sensor, and measured variable.
+              We evaluated latency, throughput, and parallel efficiency with weather station
+              data from Singapore and global gridded climate data.</p>
             <p class="page-more"><a href="publications.html#rtgdc">RTGDC · International Journal of Digital Earth, 2024</a></p>
+            <p class="page-more"><a href="publications.html#agro-2023">Cloud geoprocessing with data cubes · Agro-Geoinformatics, 2023</a></p>
           </div>
           <figure>
             <a class="figure-preview" href="assets/pics/RTGDC.jpg" aria-label="Open the full-size RTGDC framework">
@@ -116,11 +110,18 @@
 
         <article class="theme-item" id="human-mobility">
           <div class="theme-copy">
-            <h2>Human Mobility</h2>
-            <p>I use mobility data to study responses to heat and the connections between cities.
-              My first-author study maps adjustments in mobility during heatwaves across U.S. census
-              tracts. Related collaborations study heat thresholds, neighborhood inequality, and
-              gaps in intercity services.</p>
+            <h2>Human Mobility &amp; Extreme Heat</h2>
+            <p>Do heatwaves disrupt weekday routines and weekend activities in the same way?
+              We combined anonymized mobile phone records with local weather data across the
+              contiguous United States. Our Heatwave Mobility Adjustment Index compares daily
+              stops in each census tract on heatwave and non-heatwave days within the same
+              warm season. We excluded rainy days from both groups.</p>
+            <p>On weekdays, 74.16% of tracts showed a decrease in stops, compared with 61.46%
+              on weekends. The changes were generally small but clustered geographically.
+              Spatial lag models showed that neighboring tracts had more similar responses
+              in urban areas than in rural areas.</p>
+            <p>Related work examines neighborhood differences in heat thresholds and uses
+              intercity travel patterns to identify gaps in transportation services.</p>
             <p class="page-more"><a href="publications.html#heatwave-responses">U.S. mobility responses to heatwaves · Computers, Environment and Urban Systems, 2027</a></p>
             <p class="page-more"><a href="publications.html#heat-mobility">Heat and neighborhood inequality · Big Earth Data, 2026</a></p>
             <p class="page-more"><a href="publications.html#directional-demand">Directional latent demand · Computational Urban Science, 2026</a></p>
@@ -135,12 +136,34 @@
           </figure>
         </article>
 
+        <article class="theme-item" id="giscience">
+          <div class="theme-copy">
+            <h2>Spatial Data Infrastructure</h2>
+            <p>What makes a dataset ready for analysis once a researcher locates it?
+              In our work on the Open Geospatial Engine (OGE), we examine how spatial data
+              infrastructure can bring data access and processing together. We also study how
+              to organize and govern the spatial and temporal data that connected vehicles generate.</p>
+            <p class="page-more"><a href="publications.html#oge">Analysis-readiness through OGE · IJRS, 2026</a></p>
+            <p class="page-more"><a href="publications.html#oge-design">Design and implementation of OGE · 2025</a></p>
+            <p class="page-more"><a href="publications.html#vehicle-data-governance">Data governance for connected vehicles · 2024</a></p>
+          </div>
+          <figure>
+            <a class="figure-preview" href="assets/pics/OGE-workbench.png" aria-label="Open the full-size OGE workbench image">
+              <img loading="lazy" decoding="async" src="assets/pics/OGE-workbench.png" alt="OGE workbench interface for exploring links between geospatial datasets" width="3278" height="1868">
+              <span class="figure-original">Full-size figure</span>
+            </a>
+            <figcaption>OGE-KG Workbench interface. © 2024 He &amp; Liu, <a href="https://doi.org/10.3390/ijgi13050143">Fig. 2</a>.
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+          </figure>
+        </article>
+
         <article class="theme-item" id="knowledge-graphs">
           <div class="theme-copy">
             <h2>Geospatial Knowledge Graphs</h2>
-            <p>Knowledge graphs connect geospatial data sources and support intelligent discovery.
-              This thread runs from identifying links in the Web of data to a knowledge graph-driven
-              multi-agent framework for geospatial data discovery.</p>
+            <p>Two catalogs can describe the same place using different names or metadata
+              conventions. My work with the OGE knowledge graph examines how to identify links
+              across those sources. In our subsequent work on data discovery, agents use these
+              kinds of relationships to explain which parts of a query each dataset satisfies.</p>
             <p class="page-more"><a href="publications.html#linked-geospatial-data">Linking geospatial data sources · ISPRS IJGI, 2024</a></p>
           </div>
           <figure>
@@ -156,10 +179,12 @@
         <article class="theme-item" id="geoai-standards">
           <div class="theme-copy">
             <h2>GeoAI Standards</h2>
-            <p>I contribute to standards for GeoAI training data and geospatial data preservation.
-              I am an editor and submitter of the OGC TrainingDML-AI JSON and XML encoding standards,
-              and a submitter of its conceptual model. Related research addresses GeoAI training data
-              and interoperable geospatial agentic services.</p>
+            <p>How can different tools exchange training data without losing the meaning of
+              geographic features and their labels? I helped develop the Open Geospatial
+              Consortium’s TrainingDML-AI standard as a submitter of the conceptual model
+              and an editor and submitter of the JSON and XML encodings.</p>
+            <p>I also contribute to Chinese national standards for preserving Earth observation
+              data and to research on interoperability among geospatial agents.</p>
             <p class="page-more"><a href="publications.html#standards">Standards contributions</a></p>
             <p class="page-more"><a href="publications.html#geospatial-agentic-services">Geospatial Agentic Services · Annals of GIS, 2026</a></p>
           </div>
@@ -178,7 +203,7 @@
 
   <footer class="site-footer">
     <p>© <span id="year">2026</span> Ruixiang Liu · Penn State</p>
-    <div class="footer-links"><a href="assets/Ruixiang_CV.pdf?v=202612">CV · December 2026</a><a href="mailto:ruixiangliu@psu.edu">Email</a></div>
+    <div class="footer-links"><a href="assets/Ruixiang_CV.pdf?v=202612-c7db2132">CV · December 2026</a><a href="mailto:ruixiangliu@psu.edu">Email</a></div>
   </footer>
 
   <script src="js/site-config.js?v=20261126"></script>

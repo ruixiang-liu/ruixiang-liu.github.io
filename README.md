@@ -29,7 +29,11 @@ files on disk, so saved editor drafts cannot hide newer changes.
 - Keep published articles separate from work in progress in `publications.html`.
 - Keep the first five items in the home page news list aligned with `news.html`.
   JavaScript also refreshes that list from the news page.
-- Replace `assets/Ruixiang_CV.pdf` when updating the CV and update the footer date.
+- Replace `assets/Ruixiang_CV.pdf` when updating the CV. Update the footer date
+  and the PDF query string on all pages, including the short file hash for
+  revisions made within the same month.
+- The three selected papers link to downloadable BibTeX records under
+  `assets/citations/`. Keep these in sync with the journal entries and DOI links.
 - Shared appearance lives in `css/styles.css`; `js/main.js` handles navigation.
 - The academic layout uses Source Serif 4 headings, Inter body text, a white
   background, and blue accents. Research figures link to the full-size images,
